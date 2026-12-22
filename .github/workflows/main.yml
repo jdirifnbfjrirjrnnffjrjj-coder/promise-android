@@ -1,4 +1,3 @@
-
 name: Build PROMISE APK
 
 on:
@@ -21,8 +20,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project ZIP
         run: |
@@ -47,3 +48,4 @@ jobs:
         with:
           name: PROMISE-APK
           path: project/**/build/outputs/apk/**/*.apk
+          
